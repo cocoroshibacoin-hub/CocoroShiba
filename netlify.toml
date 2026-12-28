@@ -1,0 +1,13 @@
+"$schema" = "https://open-api.netlify.com/netlify.schema.json"
+
+[build]
+  command = """
+unzip -oq CocoroShiba-Website-Free.zip 'CocoroShiba-Website-Free/index.html' 'CocoroShiba-Website-Free/assets/*' -d dist &&
+mkdir -p netlify/functions &&
+unzip -joq CocoroShiba-Website-Free.zip 'CocoroShiba-Website-Free/netlify/functions/token-stats.mjs' -d netlify/functions
+"""
+  publish = "dist/CocoroShiba-Website-Free"
+
+[functions]
+  directory = "netlify/functions"
+  node_bundler = "esbuild"
